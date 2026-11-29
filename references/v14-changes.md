@@ -47,7 +47,7 @@ Timeline: Prototype 14.349–353 · Development 354–355 · Testing 356–358 �
 - `ApplicationV2.instances()`, `_getFrameButtons`, `_refit`, and middle-click actions were added. `_canRender` receives `isFirstRender`.
 - HeaderControls and ContextMenu share a unified API. `ContextMenuEntry#icon` accepts class names, and `ContextMenu` supports `cssClass` (14.369).
 - The `preRender` hook was added.
-- `game.i18n.format` was merged into `game.i18n.localize(key, data)`, and the global alias `_loc` was added.
+- `game.i18n.format` was merged into `game.i18n.localize(key, data)`, and the global alias `_loc` was added. In 14.369 `format` still works: it is defined as an alias of `localize` at the end of `client/helpers/localization.mjs`. Existing calls do not break, but new code should use `localize`.
 - New UI elements: `HTMLFormulaInputElement` (`<formula-input>`), `FormulaEditor`, and an Autocompletion menu API.
 
 ### Canvas (only if your system touches it)

@@ -248,6 +248,8 @@ _onFirstRender(context, options) { /* one-time setup, e.g. context menus */ }
 
 Context menus: `this._createContextMenu(() => entries, ".item", { hookName: "getItemContextOptions", fixed: true })`, where each entry is `{ name, icon: "fa-solid fa-trash", condition: li => bool, callback: li => {} }`. V14 lets `icon` be class names, and build 369 adds `cssClass`.
 
+`this.rendered` is already `true` inside `_onFirstRender` and `_onRender`: the state becomes RENDERED before those events fire (application.mjs, `render`). A method that "waits for the first render" by checking `rendered` must also check that the elements it needs exist.
+
 Other lifecycle methods: `_preFirstRender`, `_preRender`, `_onClose`, `_canRender`, `_onChangeForm(formConfig, event)`, `_tearDown`.
 Hook emitted on render: `render<ClassName>` for each class in the chain (for example `renderActorSheetV2`), with `(app, element, context, options)`.
 
@@ -334,6 +336,9 @@ Gauges drawn in SVG or CSS (a resource bar, a dial, a liquid level) work well in
 - **A relative `url()` inside a CSS custom property is resolved against the stylesheet that reads `var()`**, not against the page. `style="--img: url('systems/mysys/assets/a.svg')"` used in `mysys.css` becomes `/systems/mysys/styles/systems/mysys/assets/a.svg`. Pass an absolute route from the context: `foundry.utils.getRoute("systems/mysys/assets/a.svg")`.
 - **`mask` clips `filter`.** Masking applies after filtering, so a `drop-shadow` glow on a masked element (an SVG silhouette tinted with `background: currentColor; mask: url(…)`) is cut at the edge of the shape. Put the filter on a wrapper element.
 - **`data-tooltip` content is rendered as HTML.** Handlebars escaping is undone when the browser reads the attribute, so user text (an item field) in `data-tooltip` can inject markup and scripts into another user's client. Keep user text out of `data-tooltip`, or display it as plain text next to the icon.
+
+- **Scope generic element rules below the window content.** The application root (`.my-app`) also contains the frame header and its `button.header-control` (close, menu). A rule like `.my-app button { padding; border }` restyles the window frame. Write `.my-app .window-content button`, or put a root class on your template and scope to it.
+- **Foundry's `KeyboardManager` listens to `keydown` on `window`.** It skips the event only when `hasFocus` is true: a text input, select, textarea, contenteditable, a button inside a form, or an element with `data-keyboard-focus`. Keys pressed on a focused SVG shape or a button outside a form (Escape, Space, arrows) therefore also trigger core shortcuts. Call `event.stopPropagation()` in your own handler, or set `data-keyboard-focus` on the element.
 
 ## 12. CSS
 

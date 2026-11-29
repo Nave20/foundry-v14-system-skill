@@ -3,6 +3,14 @@
 Versions follow [semantic versioning](https://semver.org/): patch for fixes, minor for new content, major for a new Foundry generation or a restructure.
 Each entry records the Foundry build it was verified against.
 
+## 1.9.1 — 2026-11-29
+
+Verified against **Foundry VTT 14.369**. These lessons came from a module window that draws an interactive 2D SVG map.
+
+- `references/sheets-appv2.md`: `rendered` is already true during `_onFirstRender` and `_onRender`; scope generic CSS rules below the window content so the header controls keep their look; the `KeyboardManager` also fires on keys pressed on SVG shapes or buttons outside a form.
+- `references/v14-changes.md`: `game.i18n.format` still works in 14.369 as an alias of `localize`.
+- `SKILL.md`: `check_system.py` only accepts a system; how to check a module statically.
+
 ## 1.9.0 — 2026-11-12
 
 Verified against **Foundry VTT 14.369**. These lessons came from importing about two hundred non-player characters from Obsidian notes.

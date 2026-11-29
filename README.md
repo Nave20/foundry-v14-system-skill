@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Foundry_VTT-14.369-ffb21e?style=flat-square&labelColor=12141a" alt="Verified against Foundry VTT 14.369">
-  <img src="https://img.shields.io/badge/version-1.9.0-ff5f45?style=flat-square&labelColor=12141a" alt="Version 1.9.0">
+  <img src="https://img.shields.io/badge/version-1.9.1-ff5f45?style=flat-square&labelColor=12141a" alt="Version 1.9.1">
   <img src="https://img.shields.io/badge/Claude-skill-ffb21e?style=flat-square&labelColor=12141a" alt="Claude skill">
   <img src="https://img.shields.io/badge/scripts-Python_3.9+-3d9bff?style=flat-square&labelColor=12141a" alt="Python 3.9+">
   <img src="https://img.shields.io/badge/license-MIT-14c8a8?style=flat-square&labelColor=12141a" alt="MIT license">
