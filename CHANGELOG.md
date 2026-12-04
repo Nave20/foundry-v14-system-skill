@@ -3,6 +3,16 @@
 Versions follow [semantic versioning](https://semver.org/): patch for fixes, minor for new content, major for a new Foundry generation or a restructure.
 Each entry records the Foundry build it was verified against.
 
+## 1.10.0 — 2026-12-04
+
+Verified against **Foundry VTT 14.369**. These lessons came from a module window with a searchable list and a long scrolling page.
+
+- `references/sheets-appv2.md`:
+  - `scrollable` must list every inner element that scrolls, otherwise each render sends it back to the top; how to reset one on purpose;
+  - a live search field that re-renders its part: keeping focus and caret across renders started by hooks, and IME composition;
+  - size-dependent shapes built in JS (`clip-path`): `ResizeObserver` lifecycle, and `offsetWidth` / `offsetHeight` instead of `getBoundingClientRect()`;
+  - a toolbar group used as a menu (button tools only, no `activeTool` or group `onChange`), and `ui.controls.activate()` as the no-scene fallback.
+
 ## 1.9.1 — 2026-11-29
 
 Verified against **Foundry VTT 14.369**. These lessons came from a module window that draws an interactive 2D SVG map.
