@@ -3,6 +3,21 @@
 Versions follow [semantic versioning](https://semver.org/): patch for fixes, minor for new content, major for a new Foundry generation or a restructure.
 Each entry records the Foundry build it was verified against.
 
+## 1.11.0 — 2026-12-05
+
+Verified against **Foundry VTT 14.369**. These lessons came from an interactive widget drawn on one scene, which turns into tool buttons.
+
+- `references/modules-3d-external.md`, new section 6 « HTML anchored on the canvas (the `#hud` layer) »:
+  - canvas coordinates and automatic pan / zoom;
+  - content wiped on each `canvas.hud.render()` and re-mounted from `renderHeadsUpDisplayContainer`;
+  - core `pointer-events: none`;
+  - relaying the wheel zoom through `canvas.pan`;
+  - Space / Escape / Tab reaching core shortcuts, and Tab order in SVG;
+  - an outside-click listener;
+  - per-scene settings injected into the `basics` tab of the scene configuration.
+- `references/sheets-appv2.md`: the `KeyboardManager` also binds Tab (`core.cycleView`); stop its propagation without preventing the default.
+- `SKILL.md`: the reference index points to the new section.
+
 ## 1.10.0 — 2026-12-04
 
 Verified against **Foundry VTT 14.369**. These lessons came from a module window with a searchable list and a long scrolling page.

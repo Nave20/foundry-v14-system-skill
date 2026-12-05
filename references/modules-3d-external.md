@@ -1,4 +1,4 @@
-# Modules: 3D windows and external local services (verified in 14.369)
+# Modules: 3D windows, canvas overlays and external local services (verified in 14.369)
 
 Lessons from a module that shows a three.js scene in an ApplicationV2 window and syncs data with a small server running
 on the GM's computer. Everything below was exercised in Foundry 14.369.
@@ -69,3 +69,36 @@ id are not carried over (re-create them, or migrate them in a `ready` hook).
 The same Python script can also run as a local MCP server (stdio JSON-RPC: `initialize`, `tools/list`, `tools/call`)
 declared in the Claude desktop app configuration; an artifact owned by the GM then calls it as `host:<name>`. The HTTP
 side (Foundry) and the MCP side (artifact) read and write one JSON file with atomic writes (`tempfile` + `os.replace`).
+
+## 6. HTML anchored on the canvas (the `#hud` layer)
+
+To place an interactive HTML or SVG widget **on the scene** (it pans and zooms with the map, like a token HUD), mount it in
+`canvas.hud.element` (`#hud`, a `HeadsUpDisplayContainer`). Verified in 14.369 (`client/applications/hud/container.mjs`):
+
+- **Coordinates.** `align()` gives `#hud` the size of `canvas.dimensions`, puts its top-left corner on
+  `canvas.primary.getGlobalPosition()` and applies `transform: scale(stage.scale)`. `canvas.pan()` calls it. A child with
+  `position: absolute; left/top` in pixels is therefore in **canvas coordinates** (padding included: the scene image starts at
+  `canvas.dimensions.sceneX / sceneY`). It follows pans and zooms with no code of yours. Size it in canvas pixels too; to
+  keep it proportional to the scene image, scale it by `canvas.dimensions.sceneWidth / <reference width>`.
+- **Its content is wiped on every render.** `_replaceHTML` sets `innerHTML`, and `canvas.hud.render()` runs again at each
+  canvas initialisation (and whenever core code re-renders it). Re-mount your element in a `renderHeadsUpDisplayContainer`
+  hook, and keep its state (open / closed) in a module variable, not in the DOM. Use `canvasReady` to reset that state for
+  a new scene and `canvasTearDown` to drop references; react to `updateScene` when the widget depends on scene flags.
+- **Pointer events.** The core stylesheet sets `#hud > * { pointer-events: none; position: absolute; transform-origin: top left }`.
+  Turn `pointer-events` back on only for the shapes that must be clicked (`pointer-events: auto` on a hit area), so the
+  rest of the widget lets clicks and drags through to the board.
+- **Wheel zoom stops over your widget.** `MouseManager` (a `wheel` listener on `window`) only zooms when the element under
+  the cursor is `#board`. Relay it yourself with the public API, on a `{ passive: false }` listener:
+  `event.preventDefault(); canvas.pan({ scale: canvas.stage.scale.x * (event.deltaY < 0 ? 1.05 : 0.95) })`.
+  (`canvas._onMouseWheel` exists but is internal.)
+- **Keyboard.** Focusable shapes in the widget are not `hasFocus` for the `KeyboardManager` (see `sheets-appv2.md`,
+  section 11): Space toggles pause (`core.pause`), Escape runs `core.dismiss` (opens the main menu), Tab runs
+  `core.cycleView` (pans the view). Call `stopPropagation()` with `preventDefault()` for the keys the widget handles, and
+  for Tab call **only** `stopPropagation()`, so the browser still moves the focus. Tab follows DOM order inside an SVG: put
+  the elements to reach after the opener in the markup, and keep them `tabindex="-1"` while hidden.
+- **Close on an outside click.** A `pointerdown` listener on `document` in the capture phase sees canvas clicks too
+  (PIXI listens on the canvas). Register it once, not on each re-mount.
+- **One scene only.** Store the switch and the position in scene flags (`flags.<id>.<key>`), and add fields to the scene
+  configuration with a `renderSceneConfig` hook: the general tab is `.tab[data-tab="basics"]`
+  (`templates/scene/config/basics.hbs`), and inputs named `flags.<id>.<key>.<field>` are saved by the form with no extra code.
+  Check that your fieldset is not already there before inserting it.
