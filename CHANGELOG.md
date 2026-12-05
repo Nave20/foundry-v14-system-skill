@@ -3,6 +3,13 @@
 Versions follow [semantic versioning](https://semver.org/): patch for fixes, minor for new content, major for a new Foundry generation or a restructure.
 Each entry records the Foundry build it was verified against.
 
+## 1.11.2 — 2026-12-05
+
+Verified against **Foundry VTT 14.369**.
+
+- `SKILL.md` and `references/v14-changes.md`: a scene created by script has `tokenVision: true`, so players whose tokens have no sight see black; pass `tokenVision: false` for a map everyone should see.
+- `README.md`: version 1.11.2.
+
 ## 1.11.1 — 2026-12-05
 
 Verified against **Foundry VTT 14.369**. These lessons came from portrait tokens placed on the chairs of a table map.
