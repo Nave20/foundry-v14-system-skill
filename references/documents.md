@@ -55,6 +55,12 @@ Operation options (the second argument): `{ render: false, diff: false, recursiv
 
 V14 additions: `foundry.documents.modifyBatch([...])` batches writes across several collections, `Document#persisted` tells whether a document is saved, and `Scene#moveTokens` moves several tokens at once.
 
+**Token rotation and size (verified in 14.369).**
+
+- **Rotation while moving.** When a token is dragged or moved with the keyboard, it turns to face its movement if the world setting `core.tokenAutoRotate` is true (the default). To keep a portrait token upright, set `lockRotation: true` on the token or on `prototypeToken`: the document's `rotation` still changes, but the image stays at 0° (`mesh.angle`).
+- **Moving from a script.** `TokenDocument#move(waypoints, options)` only auto-rotates when you ask for it, with `{ method: "dragging", autoRotate: true }`. Without that, a test that moves a token by script proves nothing about rotation.
+- **Size on one scene.** A token occupies `width × grid.size` pixels. To fit tokens onto small spots of one map (chairs, seats), lower that scene's `grid.size` (minimum `CONST.GRID_MIN_SIZE`, 20) instead of shrinking `prototypeToken.width`, which would apply on every scene. Make the scene gridless (`grid.type: CONST.GRID_TYPES.GRIDLESS`) so that tokens are not snapped off those spots. Changing `grid.size` also moves `sceneX` / `sceneY`, because the padding is rounded to whole grid cells.
+
 ## Document lifecycle (override on the Document or on its TypeDataModel)
 
 | Method | Runs on | Use |

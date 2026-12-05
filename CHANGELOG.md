@@ -3,6 +3,16 @@
 Versions follow [semantic versioning](https://semver.org/): patch for fixes, minor for new content, major for a new Foundry generation or a restructure.
 Each entry records the Foundry build it was verified against.
 
+## 1.11.1 — 2026-12-05
+
+Verified against **Foundry VTT 14.369**. These lessons came from portrait tokens placed on the chairs of a table map.
+
+- `references/documents.md`:
+  - `core.tokenAutoRotate` and `lockRotation`;
+  - `TokenDocument#move` auto-rotates only with `{ method: "dragging", autoRotate: true }`;
+  - fitting tokens to small spots of one map with that scene's `grid.size` and a gridless grid.
+- `SKILL.md` and `README.md`: the index mentions token rotation and size; version 1.11.1.
+
 ## 1.11.0 — 2026-12-05
 
 Verified against **Foundry VTT 14.369**. These lessons came from an interactive widget drawn on one scene, which turns into tool buttons.

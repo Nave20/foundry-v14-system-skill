@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Foundry_VTT-14.369-ffb21e?style=flat-square&labelColor=12141a" alt="Verified against Foundry VTT 14.369">
-  <img src="https://img.shields.io/badge/version-1.11.0-ff5f45?style=flat-square&labelColor=12141a" alt="Version 1.11.0">
+  <img src="https://img.shields.io/badge/version-1.11.1-ff5f45?style=flat-square&labelColor=12141a" alt="Version 1.11.1">
   <img src="https://img.shields.io/badge/Claude-skill-ffb21e?style=flat-square&labelColor=12141a" alt="Claude skill">
   <img src="https://img.shields.io/badge/scripts-Python_3.9+-3d9bff?style=flat-square&labelColor=12141a" alt="Python 3.9+">
   <img src="https://img.shields.io/badge/license-MIT-14c8a8?style=flat-square&labelColor=12141a" alt="MIT license">
@@ -81,7 +81,7 @@ and builds on the template. What it learns on the way, once tested in Foundry, c
 | `SKILL.md` | Entry point: V14 pitfalls (legacy vs V14 table), workflow, reference index, continuous-improvement rules |
 | `references/manifest.md` | `system.json` for V14: `documentTypes`, packs, languages, compatibility |
 | `references/data-models.md` | `TypeDataModel`, field types and options, data preparation order, migrations, field localization, `_del` / `_replace` |
-| `references/documents.md` | Custom Document classes, CRUD, lifecycle, hooks, settings, sockets, user queries, creating many actors from notes |
+| `references/documents.md` | Custom Document classes, CRUD, lifecycle, hooks, settings, sockets, user queries, creating many actors from notes, token rotation and size |
 | `references/sheets-appv2.md` | ApplicationV2 + Handlebars sheets: `PARTS`, `TABS`, actions, forms, drag & drop, dialogs, CSS |
 | `references/active-effects.md` | Active Effects V2: `system.changes`, string change types, phases, durations, status effects |
 | `references/rolls-chat.md` | Rolls, `messageMode` (replaces roll modes), chat cards, initiative |

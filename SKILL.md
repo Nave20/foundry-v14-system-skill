@@ -71,7 +71,7 @@ Code written from older tutorials (V10–V12) breaks or warns in V14. Check this
 |---|---|
 | `references/manifest.md` | writing or editing `system.json`, packs, languages, relationships, compatibility |
 | `references/data-models.md` | defining schemas, field types, migrations, derived data, localization of fields |
-| `references/documents.md` | custom Document classes, CRUD, update operators, flags, lifecycle hooks, settings, socket |
+| `references/documents.md` | custom Document classes, CRUD, update operators, flags, lifecycle hooks, settings, socket, token rotation and size |
 | `references/sheets-appv2.md` | any sheet or application: PARTS, TABS, actions, forms, drag & drop, templates, CSS |
 | `references/active-effects.md` | effects, conditions, status effects, change types and phases |
 | `references/rolls-chat.md` | dice, roll data, chat cards, message modes, initiative and combat |
