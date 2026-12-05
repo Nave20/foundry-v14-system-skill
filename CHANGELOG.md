@@ -16,7 +16,7 @@ Verified against **Foundry VTT 14.369**. These lessons came from an interactive 
   - an outside-click listener;
   - per-scene settings injected into the `basics` tab of the scene configuration.
 - `references/sheets-appv2.md`: the `KeyboardManager` also binds Tab (`core.cycleView`); stop its propagation without preventing the default.
-- `SKILL.md`: the reference index points to the new section.
+- `SKILL.md` and `README.md`: the reference index and the feature list point to the new section.
 
 ## 1.10.0 — 2026-12-04
 

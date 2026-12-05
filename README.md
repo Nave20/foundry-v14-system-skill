@@ -26,7 +26,7 @@ line by line against the source code of a real build, plus scripts to scaffold, 
 
 - **The V14 pitfalls, up front.** `SKILL.md` opens on a table of legacy habits and their V14 replacements, so Claude
   avoids them before writing a line.
-- **Reference files read on demand.** Nine focused guides, from the manifest to 3D modules; Claude loads only the
+- **Reference files read on demand.** Nine focused guides, from the manifest to 3D modules and canvas overlays; Claude loads only the
   one the task needs.
 - **A working template.** A minimal V14 system with two actor types, two item types, AppV2 sheets, rolls and
   English / French localisation, ready to copy.
@@ -86,7 +86,7 @@ and builds on the template. What it learns on the way, once tested in Foundry, c
 | `references/active-effects.md` | Active Effects V2: `system.changes`, string change types, phases, durations, status effects |
 | `references/rolls-chat.md` | Rolls, `messageMode` (replaces roll modes), chat cards, initiative |
 | `references/v14-changes.md` | Every system-relevant change from 14.349 to 14.369, plus a migration checklist |
-| `references/modules-3d-external.md` | Modules that depend on a local service, renaming a module, a three.js scene in an ApplicationV2 window |
+| `references/modules-3d-external.md` | Modules that depend on a local service, renaming a module, a three.js scene in an ApplicationV2 window, an HTML widget anchored on the scene (`#hud` layer) |
 | `references/api-lookup.md` | Where to look things up: installed core source, online API, a real V14 system |
 | `assets/system-template/` | A minimal, working V14 system (2 actor types, 2 item types, AppV2 sheets, rolls, EN/FR) |
 | `scripts/find_foundry.py` | Locates the Foundry install (core source and build) and user-data folder |
