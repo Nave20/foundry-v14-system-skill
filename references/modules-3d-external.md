@@ -21,6 +21,13 @@ on the GM's computer. Everything below was exercised in Foundry 14.369.
   other origins, validate every field, cap request sizes.
 - **The browser still logs `net::ERR_CONNECTION_REFUSED`** for each failed retry. That line comes from the browser, not
   from the module; it cannot be silenced from JavaScript.
+- **Testing without touching the real service or world data**: serve a copy of the data on another port and, in a
+  Playwright harness, redirect the module's requests with `context.route("http://127.0.0.1:<port>/**", …)` →
+  `route.continue_(url=…)` for `GET`/`OPTIONS`, `route.abort()` for writes. To show test data, override the world
+  setting **on the client only** by wrapping `game.settings.get`, and wrap `game.settings.set` to drop the module's
+  writes (the GM loop sees "new" data and tries to republish). The wrapper must pass through any call with extra
+  arguments: `ClientSettings#set` reads the current value with `get(ns, key, { document: true })` (14.369) and fails
+  with `current.update is not a function` if your wrapper returns a plain object there.
 
 ## 2. Renaming a module (id, folder)
 

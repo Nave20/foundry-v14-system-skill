@@ -3,6 +3,13 @@
 Versions follow [semantic versioning](https://semver.org/): patch for fixes, minor for new content, major for a new Foundry generation or a restructure.
 Each entry records the Foundry build it was verified against.
 
+## 1.11.3 — 2026-12-06
+
+Verified against **Foundry VTT 14.369**.
+
+- `references/modules-3d-external.md`, section 1: testing a module that reads a local service without touching the real service or world data (Playwright request redirect, client-only setting override, `game.settings.get` wrapper that must pass through `{ document: true }`, which `ClientSettings#set` uses).
+- `README.md`: version 1.11.3.
+
 ## 1.11.2 — 2026-12-05
 
 Verified against **Foundry VTT 14.369**.
